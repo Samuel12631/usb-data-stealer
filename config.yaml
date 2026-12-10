@@ -1,0 +1,52 @@
+# USB Collector Configuration
+# Copy this to /etc/usb-collector/config.yaml (Linux/macOS) or C:\ProgramData\usb-collector\config.yaml (Windows)
+
+# Destination root folder where USB folders will be created
+# Use %APPDATA%\usb-collector\data on Windows, ~/.local/share/usb-collector/data on Linux/macOS
+destination_root: ""
+
+# Database path (auto-created if empty)
+database_path: ""
+
+# Log level: debug, info, warn, error
+log_level: "warn"
+
+# Log file path (empty = no file logging, only syslog/journald/EventLog)
+log_file: ""
+
+# Copy settings
+copy:
+  # Maximum concurrent file copies
+  max_concurrent: 4
+  # Buffer size for copying (bytes)
+  buffer_size: 1048576
+  # Verify file integrity after copy (SHA256)
+  verify_hash: true
+  # Skip files larger than this (bytes, 0 = no limit)
+  max_file_size: 0
+  # File extensions to skip (empty = copy all)
+  skip_extensions: []
+  # Skip hidden files
+  skip_hidden: true
+  # Skip system files
+  skip_system: true
+
+# USB detection settings
+detection:
+  # Poll interval for USB detection (seconds)
+  poll_interval: 2
+  # Minimum time between scans of same device (seconds)
+  rescan_cooldown: 5
+  # Ignore system/boot drives
+  ignore_system_drives: true
+
+# Service settings
+service:
+  # Service name
+  name: "usb-collector"
+  # Service display name
+  display_name: "USB Collector Service"
+  # Service description
+  description: "Background USB file collector with incremental sync"
+  # Auto-start on boot
+  auto_start: true
